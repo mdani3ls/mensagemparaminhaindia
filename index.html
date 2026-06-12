@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha ìndia...💚</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background: linear-gradient(135deg, #556B2F, #6B8E23);
+    font-family:'Segoe UI', sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    overflow-x:hidden;
+}
+
+h1{
+    color:#F5F5DC;
+    margin-bottom:20px;
+    text-shadow:2px 2px 8px rgba(0,0,0,.4);
+    font-size:clamp(1.4rem, 4vw, 2rem);
+}
+
+.foto{
+    width:320px;
+    max-width:100%;
+    height:auto;
+    border-radius:20px;
+    border:5px solid #F5F5DC;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(255,255,255,.3);
+    transition:.4s;
+}
+
+.foto:hover{
+    transform:scale(1.03);
+}
+
+.mensagem{
+    display:none;
+    margin-top:25px;
+    background:rgba(245,245,220,.95);
+    color:#556B2F;
+    padding:20px;
+    border-radius:20px;
+    max-width:700px;
+    width:100%;
+    font-size:clamp(16px, 3vw, 22px);
+    line-height:1.7;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    animation:aparecer 1s ease;
+    text-align:center;
+}
+
+.mensagem img{
+    width:100%;
+    max-width:350px;
+    height:auto;
+    display:block;
+    margin:25px auto 0;
+    border-radius:15px;
+    border:4px solid #556B2F;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.folha{
+    position:fixed;
+    font-size:25px;
+    pointer-events:none;
+    animation:subir linear forwards;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@media (max-width:600px){
+
+    body{
+        padding:15px;
+    }
+
+    .mensagem{
+        padding:15px;
+        border-radius:15px;
+    }
+
+    .foto{
+        border-width:3px;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>💚 Clique na sua linda foto nenem... 💚</h1>
+
+<!-- Troque foto.jpg pela sua foto -->
+<img src="img3.jpg" alt="Nossa Foto" class="foto" onclick="mostrarMensagem()">
+
+<div class="mensagem" id="mensagem">
+    <h2>Para minha Índia...❤️</h2>
+    <br>
+
+    Meu amor,
+
+    esse é o nosso primeiro dia dos namorados, e fico feliz de ja estar noivo seu porque sei que te quero pra sempre, 
+    voce me faz bem, me da uma paz que nao imaginei que seria possível sentir, é Deus que me abençoou em por voce em 
+    minha vida, por isso agradeço sempre a ele... 
+    Você sabe como eu sou esquecido né, todos que me conhecem sabe kk , mas nunca esqueço voce, voce sempre
+    está nos meus planos , no meu futuro , voce sempre está la , porque é o que eu quero, voce ao meu lado sempre,
+    fiz esse site aqui pra escrever essa mensagem, não sou bom com
+    palavras e escrita, mas sei que te amo tanto que nem sei descrever... ao longo da vida quero demonstrar da melhor
+    forma, pois voce é a mulher da minha vida , que Deus me deu para cuidar e amar, e farei isso para sempre.... 
+    
+    MINHA POCAHONTAS ... TE AMO MUITO sz
+
+<img src="img2.jpg" class="foto" alt="">
+<img src="img1.jpg" class="foto" alt="">
+</div>
+
+<!-- Opcional: coloque um arquivo musica.mp3 na mesma pasta -->
+<audio id="musica" loop>
+    <source src="a-sua-vista-vídeo-oficial.mp3" type="audio/mpeg">
+    
+</audio>
+
+<script>
+
+let mensagemMostrada = false;
+
+function mostrarMensagem(){
+
+    document.getElementById("mensagem").style.display = "block";
+
+    if(!mensagemMostrada){
+
+        const musica = document.getElementById("musica");
+
+        musica.play().catch(() => {
+            console.log("Música bloqueada pelo navegador.");
+        });
+
+        for(let i = 0; i < 50; i++){
+            setTimeout(criarFolha, i * 150);
+        }
+
+        mensagemMostrada = true;
+    }
+}
+
+function criarFolha(){
+
+    const folha = document.createElement("div");
+
+    folha.classList.add("folha");
+    folha.innerHTML = Math.random() > 0.5 ? "💚" : "🍃";
+
+    folha.style.left = Math.random() * 100 + "vw";
+    folha.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(folha);
+
+    setTimeout(() => {
+        folha.remove();
+    }, 8000);
+}
+
+</script>
+
+</body>
+</html>
